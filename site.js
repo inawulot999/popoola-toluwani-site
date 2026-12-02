@@ -304,6 +304,31 @@
     update();
   }
 
+  function setupReviewLightbox() {
+    var dialog = document.querySelector(".review-lightbox");
+    if (!dialog) return;
+    var image = dialog.querySelector(".review-lightbox-image");
+    var title = dialog.querySelector("#review-lightbox-title");
+    document.querySelectorAll(".review-expand").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var source = button.getAttribute("data-review-src");
+        image.src = source;
+        image.alt = button.getAttribute("data-review-alt") || "Expanded client review screenshot";
+        title.textContent = button.getAttribute("data-review-label") || "Expanded client review";
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else window.open(source, "_blank", "noopener,noreferrer");
+      });
+    });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", function () {
+      image.removeAttribute("src");
+      image.alt = "";
+    });
+  }
+
+  setupReviewLightbox();
   setupPageTransitions();
   setupHeroEntrance();
   setupScrollReveal();

@@ -473,34 +473,35 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 
 
 
-/* Client feedback cards: tune the grid and spacing here; colours follow the site theme. */
+/* Client review screenshots are visible inline; the expand control is optional. */
 .client-reviews{background:var(--pale)}
 .reviews-intro{max-width:760px}
-.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
-.review-card{display:flex;flex-direction:column;min-width:0;min-height:220px;padding:22px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);box-shadow:0 8px 24px rgba(16,35,63,.06);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.review-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 32px rgba(16,35,63,.1)}
-.review-rating{display:flex;align-items:center;gap:10px}
-.review-stars{color:var(--gold);font-size:18px;line-height:1;letter-spacing:.08em}
-.review-score{color:var(--muted);font-size:12px;font-weight:700}
-.review-card blockquote{flex:1;margin:18px 0 22px;color:var(--navy);font-size:15px;line-height:1.65}
-.review-author{display:flex;flex-direction:column;gap:2px;padding-top:13px;border-top:1px solid var(--line)}
-.review-author strong{font-size:13px;overflow-wrap:anywhere}
-.review-author span{color:var(--muted);font-size:12px}
+.review-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:32px}
+.review-card{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:190px;padding:14px 68px 14px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--navy);box-shadow:0 8px 24px rgba(16,35,63,.06);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.review-card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 12px 28px rgba(16,35,63,.09)}
+.review-proof{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;margin:0}
+.review-proof img{display:block;width:min(100%,680px);height:auto;max-height:250px;object-fit:contain;object-position:center;border:1px solid #e8e8e8;border-radius:10px;background:#fff}
+.review-expand{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--navy);color:#fff;box-shadow:0 5px 14px rgba(16,35,63,.22);cursor:pointer;transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease}
+.review-expand svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.review-expand:hover{transform:scale(1.06);box-shadow:0 8px 18px rgba(16,35,63,.28)}
+.review-expand:focus-visible,.review-lightbox-close:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.review-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.review-lightbox{box-sizing:border-box;width:min(94vw,1100px);max-width:none;max-height:92vh;margin:auto;padding:54px 18px 18px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.3);overflow:auto}
+.review-lightbox::backdrop{background:rgba(8,16,29,.82);backdrop-filter:blur(4px)}
+.review-lightbox-close-form{position:absolute;top:12px;right:12px;margin:0}
+.review-lightbox-close{display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #d9dee6;border-radius:50%;background:#fff;color:#173b68;font-size:28px;line-height:1;cursor:pointer}
+.review-lightbox-image{display:block;width:auto;height:auto;max-width:100%;max-height:calc(92vh - 84px);margin:0 auto;object-fit:contain}
 :root[data-theme="dark"] .client-reviews{background:#151f2e}
-:root[data-theme="dark"] .review-card{background:#182333;border-color:#354255;color:#edf2f8;box-shadow:0 8px 24px rgba(0,0,0,.12)}
-:root[data-theme="dark"] .review-card:hover{border-color:#d9bd78;box-shadow:0 14px 32px rgba(0,0,0,.22)}
-:root[data-theme="dark"] .review-card blockquote{color:#edf2f8}
-@media(max-width:900px){.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.review-grid{grid-template-columns:1fr;gap:14px;margin-top:24px}.review-card{min-height:0;padding:19px}.review-card blockquote{margin:15px 0 18px}}
-@media(prefers-reduced-motion:reduce){.review-card{transition:none}.review-card:hover{transform:none}}
-
-
-/* Review evidence images link to the supplied screenshots at full size. */
-.review-proof{margin:0 0 18px;min-width:0}
-.review-proof a{display:block;padding:5px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--blue);text-decoration:none;overflow:hidden}
-.review-proof img{display:block;width:100%;height:auto;max-height:160px;object-fit:contain;object-position:center;background:#fbfbf9;border-radius:5px}
-.review-proof span{display:block;padding:7px 4px 2px;font-size:11px;font-weight:700}
-.review-proof a:hover span{text-decoration:underline}
-.review-proof a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-:root[data-theme="dark"] .review-proof a{background:#f7f8fb;color:#173b68;border-color:#d3d9e2}
-@media(max-width:600px){.review-proof{margin-bottom:16px}.review-proof img{max-height:190px}}
+:root[data-theme="dark"] .review-card{background:#182333;border-color:#354255;color:#edf2f8;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+:root[data-theme="dark"] .review-card:hover{border-color:#d9bd78;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+:root[data-theme="dark"] .review-expand{background:#e0c274;color:#10233f}
+:root[data-theme="dark"] .review-lightbox{background:#182333;border-color:#354255}
+@media(max-width:600px){
+ .review-grid{gap:14px;margin-top:24px}
+ .review-card{min-height:145px;padding:10px 56px 10px 10px;border-radius:14px}
+ .review-proof img{max-height:210px}
+ .review-expand{right:10px;bottom:10px;width:40px;height:40px}
+ .review-lightbox{width:calc(100vw - 20px);max-height:90dvh;padding:52px 10px 10px}
+ .review-lightbox-image{max-height:calc(90dvh - 78px)}
+}
+@media(prefers-reduced-motion:reduce){.review-card,.review-expand{transition:none}.review-card:hover,.review-expand:hover{transform:none}}
