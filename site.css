@@ -473,18 +473,30 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 
 
 
-/* Client review screenshots are visible inline; the expand control is optional. */
+/* Review carousel: one screenshot per slide keeps the section compact. */
 .client-reviews{background:var(--pale)}
 .reviews-intro{max-width:760px}
-.review-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:32px}
-.review-card{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:190px;padding:14px 68px 14px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--navy);box-shadow:0 8px 24px rgba(16,35,63,.06);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.review-carousel{margin-top:26px}
+.review-carousel-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:12px}
+.review-carousel-hint{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.review-carousel-controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.review-arrow{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);cursor:pointer;transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+.review-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.review-arrow.review-next{border-color:var(--navy);background:var(--navy);color:#fff}
+.review-arrow:hover:not(:disabled){transform:translateY(-1px);border-color:var(--gold)}
+.review-arrow.review-next:hover:not(:disabled){background:#203e64;color:#fff}
+.review-arrow:disabled{opacity:.42;cursor:not-allowed}
+.review-arrow:focus-visible,.review-expand:focus-visible,.review-lightbox-close:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.review-carousel-count{min-width:44px;color:var(--muted);font-size:12px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.review-track{display:flex;gap:16px;width:100%;padding:2px 0 12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.review-track::-webkit-scrollbar{display:none}
+.review-card{position:relative;display:flex;flex:0 0 min(78%,760px);align-items:center;justify-content:center;min-width:0;min-height:190px;padding:14px 68px 14px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--navy);box-shadow:0 8px 24px rgba(16,35,63,.06);scroll-snap-align:start;scroll-snap-stop:always;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 .review-card:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 12px 28px rgba(16,35,63,.09)}
 .review-proof{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;margin:0}
 .review-proof img{display:block;width:min(100%,680px);height:auto;max-height:250px;object-fit:contain;object-position:center;border:1px solid #e8e8e8;border-radius:10px;background:#fff}
 .review-expand{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--navy);color:#fff;box-shadow:0 5px 14px rgba(16,35,63,.22);cursor:pointer;transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease}
 .review-expand svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .review-expand:hover{transform:scale(1.06);box-shadow:0 8px 18px rgba(16,35,63,.28)}
-.review-expand:focus-visible,.review-lightbox-close:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .review-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .review-lightbox{box-sizing:border-box;width:min(94vw,1100px);max-width:none;max-height:92vh;margin:auto;padding:54px 18px 18px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.3);overflow:auto}
 .review-lightbox::backdrop{background:rgba(8,16,29,.82);backdrop-filter:blur(4px)}
@@ -494,14 +506,20 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 :root[data-theme="dark"] .client-reviews{background:#151f2e}
 :root[data-theme="dark"] .review-card{background:#182333;border-color:#354255;color:#edf2f8;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 :root[data-theme="dark"] .review-card:hover{border-color:#d9bd78;box-shadow:0 12px 28px rgba(0,0,0,.25)}
-:root[data-theme="dark"] .review-expand{background:#e0c274;color:#10233f}
+:root[data-theme="dark"] .review-arrow{background:#182333;border-color:#53637a;color:#edf2f8}
+:root[data-theme="dark"] .review-arrow.review-next{background:#dfc273;border-color:#dfc273;color:#10233f}
+:root[data-theme="dark"] .review-expand{background:#dfc273;color:#10233f}
 :root[data-theme="dark"] .review-lightbox{background:#182333;border-color:#354255}
 @media(max-width:600px){
- .review-grid{gap:14px;margin-top:24px}
- .review-card{min-height:145px;padding:10px 56px 10px 10px;border-radius:14px}
+ .review-carousel{margin-top:22px}
+ .review-carousel-bar{align-items:flex-start;flex-wrap:wrap;gap:10px}
+ .review-carousel-hint{flex:1 1 100%;font-size:12px}
+ .review-carousel-controls{margin-left:auto}
+ .review-track{gap:12px}
+ .review-card{flex-basis:100%;min-height:145px;padding:10px 56px 10px 10px;border-radius:14px}
  .review-proof img{max-height:210px}
  .review-expand{right:10px;bottom:10px;width:40px;height:40px}
  .review-lightbox{width:calc(100vw - 20px);max-height:90dvh;padding:52px 10px 10px}
  .review-lightbox-image{max-height:calc(90dvh - 78px)}
 }
-@media(prefers-reduced-motion:reduce){.review-card,.review-expand{transition:none}.review-card:hover,.review-expand:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.review-track{scroll-behavior:auto}.review-card,.review-arrow,.review-expand{transition:none}.review-card:hover,.review-expand:hover,.review-arrow:hover:not(:disabled){transform:none}}

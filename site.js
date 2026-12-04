@@ -304,6 +304,67 @@
     update();
   }
 
+  function setupReviewCarousel() {
+    var track = document.querySelector(".review-track");
+    if (!track) return;
+    var slides = Array.prototype.slice.call(track.querySelectorAll(".review-card"));
+    var previous = document.querySelector(".review-previous");
+    var next = document.querySelector(".review-next");
+    var count = document.querySelector(".review-carousel-count");
+    if (!slides.length || !previous || !next || !count) return;
+    var activeIndex = 0;
+    var framePending = false;
+
+    function nearestSlide() {
+      var trackLeft = track.getBoundingClientRect().left;
+      var bestIndex = 0;
+      var bestDistance = Infinity;
+      slides.forEach(function (slide, index) {
+        var distance = Math.abs(slide.getBoundingClientRect().left - trackLeft);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          bestIndex = index;
+        }
+      });
+      return bestIndex;
+    }
+
+    function updateControls() {
+      activeIndex = nearestSlide();
+      count.textContent = String(activeIndex + 1) + " / " + String(slides.length);
+      previous.disabled = activeIndex === 0;
+      next.disabled = activeIndex === slides.length - 1;
+      slides.forEach(function (slide, index) {
+        if (index === activeIndex) slide.setAttribute("aria-current", "true");
+        else slide.removeAttribute("aria-current");
+      });
+    }
+
+    function moveBy(direction) {
+      var targetIndex = Math.max(0, Math.min(slides.length - 1, activeIndex + direction));
+      var trackLeft = track.getBoundingClientRect().left;
+      var targetLeft = track.scrollLeft + slides[targetIndex].getBoundingClientRect().left - trackLeft;
+      track.scrollTo({ left: targetLeft, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+
+    previous.addEventListener("click", function () { moveBy(-1); });
+    next.addEventListener("click", function () { moveBy(1); });
+    track.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") { event.preventDefault(); moveBy(-1); }
+      if (event.key === "ArrowRight") { event.preventDefault(); moveBy(1); }
+    });
+    track.addEventListener("scroll", function () {
+      if (framePending) return;
+      framePending = true;
+      window.requestAnimationFrame(function () {
+        framePending = false;
+        updateControls();
+      });
+    }, { passive: true });
+    window.addEventListener("resize", updateControls, { passive: true });
+    updateControls();
+  }
+
   function setupReviewLightbox() {
     var dialog = document.querySelector(".review-lightbox");
     if (!dialog) return;
@@ -328,6 +389,7 @@
     });
   }
 
+  setupReviewCarousel();
   setupReviewLightbox();
   setupPageTransitions();
   setupHeroEntrance();

@@ -51,8 +51,21 @@
       <div class="eyebrow">Client feedback</div>
       <h2 class="section-title" id="reviews-title">Feedback on completed project work.</h2>
       <p class="intro reviews-intro">A selection of positive reviews from freelance projects. Each quote and rating is shown as provided; project feedback is not a promise of specific results or immigration outcomes.</p>
-      <div class="review-grid">
-        <article class="review-card">
+      <div class="review-carousel">
+        <div class="review-carousel-bar">
+          <p class="review-carousel-hint">Swipe or use the arrows to browse. Select a review to read it in full.</p>
+          <div class="review-carousel-controls" aria-label="Review carousel controls">
+            <button class="review-arrow review-previous" type="button" aria-label="Previous review" aria-controls="review-track" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="review-carousel-count" aria-live="polite" aria-atomic="true">1 / 9</span>
+            <button class="review-arrow review-next" type="button" aria-label="Next review" aria-controls="review-track">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="review-track" id="review-track" role="region" aria-roledescription="carousel" aria-label="Client review screenshots" tabindex="0">
+        <article class="review-card" role="group" aria-roledescription="slide" aria-label="1 of 9">
           <figure class="review-proof">
             <img src="assets/reviews/review-01.png" alt="Screenshot of akashvlc's 5-star client review: “The project delivery was as per expectations and well within timelines.”" loading="lazy" decoding="async">
             <button class="review-expand" type="button" data-review-src="assets/reviews/review-01.png" data-review-alt="Screenshot of akashvlc's 5-star client review: “The project delivery was as per expectations and well within timelines.”" data-review-label="Review by akashvlc" aria-label="Enlarge review from akashvlc">
@@ -60,7 +73,7 @@
             </button>
           </figure>
         </article>
-        <article class="review-card">
+        <article class="review-card" role="group" aria-roledescription="slide" aria-label="2 of 9">
           <figure class="review-proof">
             <img src="assets/reviews/review-02.png" alt="Screenshot of nandkishor0808's 5-star client review: “The project went well; I recommend him.”" loading="lazy" decoding="async">
             <button class="review-expand" type="button" data-review-src="assets/reviews/review-02.png" data-review-alt="Screenshot of nandkishor0808's 5-star client review: “The project went well; I recommend him.”" data-review-label="Review by nandkishor0808" aria-label="Enlarge review from nandkishor0808">
@@ -68,7 +81,7 @@
             </button>
           </figure>
         </article>
-        <article class="review-card">
+        <article class="review-card" role="group" aria-roledescription="slide" aria-label="3 of 9">
           <figure class="review-proof">
             <img src="assets/reviews/review-03.png" alt="Screenshot of Irfan_mohd1's 5-star client review: “He agreed to all my customizations and delivered exactly what I asked for. I really appreciate his work.”" loading="lazy" decoding="async">
             <button class="review-expand" type="button" data-review-src="assets/reviews/review-03.png" data-review-alt="Screenshot of Irfan_mohd1's 5-star client review: “He agreed to all my customizations and delivered exactly what I asked for. I really appreciate his work.”" data-review-label="Review by Irfan_mohd1" aria-label="Enlarge review from Irfan_mohd1">
@@ -76,7 +89,7 @@
             </button>
           </figure>
         </article>
-        <article class="review-card">
+        <article class="review-card" role="group" aria-roledescription="slide" aria-label="4 of 9">
           <figure class="review-proof">
             <img src="assets/reviews/review-04.png" alt="Screenshot of prateekro's 5-star client review: “Excellent work, really happy to work with him.”" loading="lazy" decoding="async">
             <button class="review-expand" type="button" data-review-src="assets/reviews/review-04.png" data-review-alt="Screenshot of prateekro's 5-star client review: “Excellent work, really happy to work with him.”" data-review-label="Review by prateekro" aria-label="Enlarge review from prateekro">
@@ -84,7 +97,7 @@
             </button>
           </figure>
         </article>
-        <article class="review-card">
+        <article class="review-card" role="group" aria-roledescription="slide" aria-label="5 of 9">
           <figure class="review-proof">
             <img src="assets/reviews/review-05.png" alt="Screenshot of seshankhk's 4-star client review: “Done the job within less time than expected. I recommend him.”" loading="lazy" decoding="async">
             <button class="review-expand" type="button" data-review-src="assets/reviews/review-05.png" data-review-alt="Screenshot of seshankhk's 4-star client review: “Done the job within less time than expected. I recommend him.”" data-review-label="Review by seshankhk" aria-label="Enlarge review from seshankhk">
@@ -92,7 +105,7 @@
             </button>
           </figure>
         </article>
-        <article class="review-card">
+        <article class="review-card" role="group" aria-roledescription="slide" aria-label="6 of 9">
           <figure class="review-proof">
             <img src="assets/reviews/review-06.png" alt="Screenshot of nnlle10's 5-star client review: “Great work. Appreciate the list and will be using you again.”" loading="lazy" decoding="async">
             <button class="review-expand" type="button" data-review-src="assets/reviews/review-06.png" data-review-alt="Screenshot of nnlle10's 5-star client review: “Great work. Appreciate the list and will be using you again.”" data-review-label="Review by nnlle10" aria-label="Enlarge review from nnlle10">
@@ -100,7 +113,7 @@
             </button>
           </figure>
         </article>
-        <article class="review-card">
+        <article class="review-card" role="group" aria-roledescription="slide" aria-label="7 of 9">
           <figure class="review-proof">
             <img src="assets/reviews/review-07.png" alt="Screenshot of arthurruzzo1's 5-star client review: “Delivered as described.”" loading="lazy" decoding="async">
             <button class="review-expand" type="button" data-review-src="assets/reviews/review-07.png" data-review-alt="Screenshot of arthurruzzo1's 5-star client review: “Delivered as described.”" data-review-label="Review by arthurruzzo1" aria-label="Enlarge review from arthurruzzo1">
@@ -108,7 +121,7 @@
             </button>
           </figure>
         </article>
-        <article class="review-card">
+        <article class="review-card" role="group" aria-roledescription="slide" aria-label="8 of 9">
           <figure class="review-proof">
             <img src="assets/reviews/review-08.png" alt="Screenshot of florenceo223's 5-star client review: “very exceptional.”" loading="lazy" decoding="async">
             <button class="review-expand" type="button" data-review-src="assets/reviews/review-08.png" data-review-alt="Screenshot of florenceo223's 5-star client review: “very exceptional.”" data-review-label="Review by florenceo223" aria-label="Enlarge review from florenceo223">
@@ -116,7 +129,7 @@
             </button>
           </figure>
         </article>
-        <article class="review-card">
+        <article class="review-card" role="group" aria-roledescription="slide" aria-label="9 of 9">
           <figure class="review-proof">
             <img src="assets/reviews/review-09.png" alt="Screenshot of andrew987654321's 5-star client review: “He did a great job! visibility increased, github stars, forks, etc.”" loading="lazy" decoding="async">
             <button class="review-expand" type="button" data-review-src="assets/reviews/review-09.png" data-review-alt="Screenshot of andrew987654321's 5-star client review: “He did a great job! visibility increased, github stars, forks, etc.”" data-review-label="Review by andrew987654321" aria-label="Enlarge review from andrew987654321">
@@ -124,6 +137,7 @@
             </button>
           </figure>
         </article>
+        </div>
       </div>
       <dialog class="review-lightbox" aria-labelledby="review-lightbox-title">
         <h2 class="review-sr-only" id="review-lightbox-title">Expanded client review</h2>
