@@ -536,3 +536,8 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 :root[data-theme="dark"] .service-group-intro,:root[data-theme="dark"] .service-card p{color:#c2ccda}
 :root[data-theme="dark"] .services-pathways{background:rgba(199,166,90,.12)}
 @media(max-width:600px){.service-group{margin-top:34px}.service-grid{margin-top:16px}.service-card h3{font-size:17px}}
+
+/* Label the non-testimonial GitHub portfolio snapshot. */
+.review-proof{flex-direction:column}
+.review-proof-caption{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.4;text-align:center}
+:root[data-theme="dark"] .review-proof-caption{color:#c2ccda}
