@@ -22,11 +22,21 @@
   loadVercelWebAnalytics();
 
   var root = document.documentElement;
+  function updateBrowserThemeColor() {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "theme-color";
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", root.getAttribute("data-theme") === "dark" ? "#101a29" : "#f7f6f2");
+  }
   var reducedQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   var reduceMotion = !!(reducedQuery && reducedQuery.matches);
   var savedTheme = null;
   try { savedTheme = window.localStorage.getItem("pt-theme"); } catch (error) {}
   if (savedTheme === "dark") root.setAttribute("data-theme", "dark");
+  updateBrowserThemeColor();
 
   function iconMoon() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>'; }
   function iconSun() { return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'; }
@@ -90,6 +100,7 @@
     function setTheme(dark) {
       if (dark) root.setAttribute("data-theme", "dark");
       else root.removeAttribute("data-theme");
+      updateBrowserThemeColor();
       theme.innerHTML = dark ? iconSun() : iconMoon();
       theme.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
       theme.title = theme.getAttribute("aria-label");
