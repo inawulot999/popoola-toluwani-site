@@ -671,3 +671,9 @@ body{background:var(--cream);color:var(--ink)}
 .brand-mark{border-radius:12px;object-fit:cover;box-shadow:0 3px 10px rgba(11,31,58,.18)}
 .footer-brand img{border-radius:13px;object-fit:cover;box-shadow:0 3px 10px rgba(0,0,0,.22)}
 @media(max-width:760px){.brand-mark{border-radius:9px}}
+
+/* Logo visibly LEFT of name (2026-12-25 logo2) */
+.site-header .brand{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important}
+.site-header .brand-mark{order:0!important;grid-column:1!important;grid-row:1!important;flex:0 0 48px!important;width:48px!important;height:48px!important;display:block!important;visibility:visible!important;opacity:1!important}
+.site-header .brand-copy{order:1!important;display:flex;flex-direction:column}
+@media(max-width:760px){.site-header .brand{gap:10px!important}.site-header .brand-mark{flex-basis:40px!important;width:40px!important;height:40px!important}}
