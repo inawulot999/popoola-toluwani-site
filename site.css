@@ -666,3 +666,8 @@ body{background:var(--cream);color:var(--ink)}
 .site-footer .social-links a:hover{transform:translateY(-2px);color:#E4C766;border-color:#C9A227;background:rgba(201,162,39,.12)}
 .site-footer .social-links a:focus-visible{outline:3px solid #E4C766;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.site-footer .social-links a{transition:none}.site-footer .social-links a:hover{transform:none}}
+
+/* Professional globe-check logo beside name lockup */
+.brand-mark{border-radius:12px;object-fit:cover;box-shadow:0 3px 10px rgba(11,31,58,.18)}
+.footer-brand img{border-radius:13px;object-fit:cover;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+@media(max-width:760px){.brand-mark{border-radius:9px}}
