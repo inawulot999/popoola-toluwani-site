@@ -657,3 +657,19 @@ body{background:var(--cream);color:var(--ink)}
 .contact .social-links a:hover,.standard-page .social-links a:hover{color:#E4C766;border-color:#C9A227}
 .contact .social-links svg,.standard-page .social-links svg{display:block;width:17px;height:17px;fill:currentColor}
 @media(max-width:600px){.site-footer .social-links a,.contact .social-links a,.standard-page .social-links a{padding:8px 11px}}
+
+/* Light mode: white instead of cream (2026-12-25) */
+:root:not([data-theme="dark"]){
+  --cream:#FFFFFF; --cream-2:#FAFAFA; --pale:#FFFFFF; --surface:#FFFFFF;
+  --line:#E5E7EB;
+}
+:root:not([data-theme="dark"]) body{background:#FFFFFF}
+:root:not([data-theme="dark"]) .site-header{background:rgba(255,255,255,.97)}
+:root:not([data-theme="dark"]) .hero-section,
+:root:not([data-theme="dark"]) .about,
+:root:not([data-theme="dark"]) .client-reviews{background-color:#FFFFFF}
+:root:not([data-theme="dark"]) .hero-art{background:linear-gradient(145deg,#FFFFFF,#FAFAFA 58%,#F3F4F6)}
+:root:not([data-theme="dark"]) .legal-note,
+:root:not([data-theme="dark"]) .services-pathways,
+:root:not([data-theme="dark"]) .footer-disclaimer{background:#FAFAFA}
+:root:not([data-theme="dark"]) .skeleton-overlay{background:#FFFFFF}
