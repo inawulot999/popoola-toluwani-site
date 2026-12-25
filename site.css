@@ -677,3 +677,15 @@ body{background:var(--cream);color:var(--ink)}
 .site-header .brand-mark{order:0!important;grid-column:1!important;grid-row:1!important;flex:0 0 48px!important;width:48px!important;height:48px!important;display:block!important;visibility:visible!important;opacity:1!important}
 .site-header .brand-copy{order:1!important;display:flex;flex-direction:column}
 @media(max-width:760px){.site-header .brand{gap:10px!important}.site-header .brand-mark{flex-basis:40px!important;width:40px!important;height:40px!important}}
+
+/* Logo3: true white light mode, no cream/grid (2026-12-25) */
+:root:not([data-theme="dark"]){--cream:#fff;--cream-2:#fff;--pale:#fff;--surface:#fff;background:#fff}
+:root:not([data-theme="dark"]) body{background:#fff!important;background-image:none!important}
+:root:not([data-theme="dark"]) .site-header{background:#fff!important;background-image:none!important}
+:root:not([data-theme="dark"]) .hero-section,
+:root:not([data-theme="dark"]) .about,
+:root:not([data-theme="dark"]) .client-reviews,
+:root:not([data-theme="dark"]) section{background-color:#fff;background-image:none!important}
+.site-header .brand{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important}
+.site-header .brand-mark{order:0!important;width:48px!important;height:48px!important;display:block!important;flex:0 0 48px!important;border-radius:12px;object-fit:cover;visibility:visible!important;opacity:1!important}
+@media(max-width:760px){.site-header .brand-mark{width:40px!important;height:40px!important;flex-basis:40px!important}}
