@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://popoola-toluwani-site.vercel.app/sitemap.xml
+Sitemap: https://popoolavisasupport.vercel.app/sitemap.xml
