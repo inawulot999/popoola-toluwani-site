@@ -643,21 +643,6 @@ body{background:var(--cream);color:var(--ink)}
 :root[data-theme="dark"] .site-footer{background:#061222;color:#CBD4E2}
 :root[data-theme="dark"] .theme-toggle,:root[data-theme="dark"] .menu-toggle,:root[data-theme="dark"] .review-arrow{background:#122B4E;color:#F7F3E8;border-color:#3A506E}
 :root[data-theme="dark"] .review-arrow.review-next,:root[data-theme="dark"] .review-expand{background:#E4C766;color:#0B1F3A;border-color:#E4C766}
-/* Labeled professional social row */
-.site-footer .social-links{gap:8px}
-.site-footer .social-links a{display:inline-flex;align-items:center;gap:7px;width:auto;height:auto;min-height:40px;padding:8px 13px;border:1px solid rgba(201,162,39,.45);border-radius:999px;background:rgba(255,255,255,.05);color:#F7F3E8;font-size:13px;font-weight:600;text-decoration:none}
-.site-footer .social-links a span{line-height:1}
-.site-footer .social-links a:hover{color:#E4C766;border-color:#C9A227;background:rgba(201,162,39,.14)}
-.contact-social{margin-top:28px}
-.contact-social h2,.contact-social h3{font-family:Manrope,Arial,sans-serif;color:inherit;margin:0 0 14px}
-.contact .contact-social{grid-column:1/-1}
-.contact .social-links,.standard-page .social-links{display:flex;flex-wrap:wrap;gap:8px;padding:0;border:0}
-.contact .social-links a,.standard-page .social-links a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 13px;border:1px solid rgba(201,162,39,.55);border-radius:999px;background:rgba(255,255,255,.06);color:#F7F3E8;font-size:13px;font-weight:600;text-decoration:none}
-.standard-page .social-links a{background:#0B1F3A;color:#F7F3E8}
-.contact .social-links a:hover,.standard-page .social-links a:hover{color:#E4C766;border-color:#C9A227}
-.contact .social-links svg,.standard-page .social-links svg{display:block;width:17px;height:17px;fill:currentColor}
-@media(max-width:600px){.site-footer .social-links a,.contact .social-links a,.standard-page .social-links a{padding:8px 11px}}
-
 /* Light mode: white instead of cream (2026-12-25) */
 :root:not([data-theme="dark"]){
   --cream:#FFFFFF; --cream-2:#FAFAFA; --pale:#FFFFFF; --surface:#FFFFFF;
@@ -673,3 +658,11 @@ body{background:var(--cream);color:var(--ink)}
 :root:not([data-theme="dark"]) .services-pathways,
 :root:not([data-theme="dark"]) .footer-disclaimer{background:#FAFAFA}
 :root:not([data-theme="dark"]) .skeleton-overlay{background:#FFFFFF}
+
+/* Social links: icon-only circular buttons (reverted) */
+.site-footer .social-links{display:flex;width:auto;justify-content:flex-start;align-items:center;gap:10px;padding:0;border:0;flex-wrap:wrap}
+.site-footer .social-links a{display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0;border:1px solid rgba(220,228,238,.24);border-radius:50%;background:rgba(255,255,255,.06);color:#e8edf5;text-decoration:none;transition:transform .2s ease,color .2s ease,border-color .2s ease,background-color .2s ease}
+.site-footer .social-links svg{display:block;width:18px;height:18px;fill:currentColor}
+.site-footer .social-links a:hover{transform:translateY(-2px);color:#E4C766;border-color:#C9A227;background:rgba(201,162,39,.12)}
+.site-footer .social-links a:focus-visible{outline:3px solid #E4C766;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.site-footer .social-links a{transition:none}.site-footer .social-links a:hover{transform:none}}
