@@ -577,16 +577,10 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 .search-wrap.open .search-input{width:min(210px,52vw);opacity:1;padding:8px 14px}
 .search-btn{background:none;border:1px solid rgba(201,162,39,.6);border-radius:999px;width:38px;height:38px;cursor:pointer;color:inherit;font-size:16px;flex:none}
 .card.hidden-by-search{display:none!important}
-.liquid-heart{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,162,39,.65);background:rgba(247,243,232,.92);cursor:pointer;display:grid;place-items:center;z-index:3}
-.liquid-heart svg{width:22px;height:22px}
-.liquid-heart .heart-fill{transition:transform .6s cubic-bezier(.22,1,.36,1);transform:translateY(24px)}
-.liquid-heart.fav .heart-fill{transform:translateY(0)}
-.liquid-heart .heart-outline{fill:none;stroke:#0B1F3A;stroke-width:1.8}
 .dismiss-banner{display:flex;gap:12px;align-items:center;justify-content:center;background:#0B1F3A;color:#F7F3E8;padding:10px 16px;font-size:14px;overflow:hidden}
 .dismiss-banner button{background:none;border:0;color:#C9A227;cursor:pointer;font-size:16px}
 .dismiss-banner.collapsing{transition:height .4s ease,opacity .3s,padding .4s;opacity:0}
-@media(prefers-reduced-motion:reduce){.theme-wipe,.toast,.check-draw circle,.check-draw path,.toggle-squash,.skeleton-overlay,.skel,.nav.is-open,.search-input,.nav-indicator,.liquid-heart .heart-fill{animation:none!important;transition:none!important}.skeleton-overlay{display:none}}
-
+@media(prefers-reduced-motion:reduce){.theme-wipe,.toast,.check-draw circle,.check-draw path,.toggle-squash,.skeleton-overlay,.skel,.nav.is-open,.search-input,.nav-indicator,
 /* ===== Professional colour polish 2026-12-25 =====
    Brand tokens: navy #0B1F3A · gold #C9A227 · cream #F7F3E8 */
 :root{

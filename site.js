@@ -474,16 +474,8 @@ if(header){var wrap=document.createElement("div");wrap.className="search-wrap";
 document.querySelectorAll(".grid").forEach(function(g){g.classList.add("swipe-carousel");
  function depth(){var gr=g.getBoundingClientRect(),cx=gr.left+gr.width/2;g.querySelectorAll(".card").forEach(function(c){var r=c.getBoundingClientRect(),d=Math.min(1,Math.abs(r.left+r.width/2-cx)/Math.max(1,gr.width/2));if(innerWidth<=760&&!reduced){c.style.transform="scale("+(1-d*.07)+") rotateY("+((r.left+r.width/2<cx?1:-1)*d*7)+"deg)";c.classList.toggle("depth-dim",d>.55)}else if(!c.dataset.tilting){c.style.transform="";c.classList.remove("depth-dim")}})}
  g.addEventListener("scroll",function(){requestAnimationFrame(depth)},{passive:true});addEventListener("resize",depth);depth();});
-/* 15 velocity tilt + 16 liquid heart */
-var favs=[];try{favs=JSON.parse(localStorage.getItem("pt-favs")||"[]")}catch(e){}
+/* 15 velocity tilt */
 document.querySelectorAll(".card").forEach(function(card,i){
- var title=(card.querySelector("h3,h2")||{}).textContent||("card-"+i);var id=title.trim();
- var heart=document.createElement("button");heart.className="liquid-heart"+(favs.includes(id)?" fav":"");heart.setAttribute("aria-label","Save "+id+" as favourite");heart.setAttribute("aria-pressed",favs.includes(id));
- heart.innerHTML='<svg viewBox="0 0 24 24"><defs><clipPath id="hc'+i+'"><path d="M12 21s-8-5.5-8-11a4.6 4.6 0 0 1 8-3.2A4.6 4.6 0 0 1 20 10c0 5.5-8 11-8 11z"/></clipPath></defs><g clip-path="url(#hc'+i+')"><rect class="heart-fill" x="0" y="0" width="24" height="24" fill="#C9A227"/></g><path class="heart-outline" d="M12 21s-8-5.5-8-11a4.6 4.6 0 0 1 8-3.2A4.6 4.6 0 0 1 20 10c0 5.5-8 11-8 11z"/></svg>';
- heart.onclick=function(ev){ev.preventDefault();var on=heart.classList.toggle("fav");heart.setAttribute("aria-pressed",on);
-  favs=on?favs.concat(id):favs.filter(function(f){return f!==id});try{localStorage.setItem("pt-favs",JSON.stringify(favs))}catch(e){}
-  toast(on?"Saved to favourites":"Removed from favourites")};
- card.appendChild(heart);
  if(!reduced&&matchMedia("(hover:hover)").matches){var lastX=0,lastT=0;
   card.addEventListener("pointermove",function(e){var now=performance.now(),vx=lastT?(e.clientX-lastX)/Math.max(1,now-lastT):0;lastX=e.clientX;lastT=now;
    var r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
